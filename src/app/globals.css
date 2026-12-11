@@ -497,11 +497,19 @@ footer {
 }
 .footer-bottom {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   justify-content: space-between;
   align-items: center;
   padding-block: 22px calc(22px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid #ffffff14;
   font-size: 9px;
+}
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 12px;
 }
 .skip-link {
   position: fixed;

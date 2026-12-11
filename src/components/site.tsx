@@ -23,6 +23,7 @@ import {
   type Restaurant,
 } from "@/lib/data";
 import { customerReviews } from "@/lib/reviews";
+import { getLegalLinks } from "@/lib/legal-links";
 import { getDictionary } from "@/lib/translations";
 import {
   FoodCarousel,
@@ -153,8 +154,9 @@ export function SpaceGallery({
     </div>
   );
 }
-export function Footer({ locale }: { locale: Locale }) {
+export async function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
+  const legal = await getLegalLinks();
   return (
     <footer>
       <div className="container footer-top">
@@ -195,6 +197,12 @@ export function Footer({ locale }: { locale: Locale }) {
         <span>
           © 2026 Lucky Food. Designed by <a href="https://intelis.pt">Intelis</a>, all rights reserved.
         </span>
+        {(legal?.privacy || legal?.terms) && (
+          <div className="footer-legal">
+            {legal.privacy && <a href={legal.privacy}>{t.privacyPolicy}</a>}
+            {legal.terms && <a href={legal.terms}>{t.termsAndConditions}</a>}
+          </div>
+        )}
       </div>
     </footer>
   );
